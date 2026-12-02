@@ -2,9 +2,8 @@ name: Actualizar repos.json automaticamente
 
 on:
   schedule:
-    # Se ejecuta automaticamente cada 6 horas
     - cron: '0 */6 * * *'
-  workflow_dispatch: # Permite ejecutarlo a mano desde la pestana Actions cuando quieras
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -14,7 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Descargar repositorio
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
 
       - name: Comprobar ultimas releases y actualizar repos.json
         env:
@@ -24,7 +26,6 @@ jobs:
           import json, os, urllib.request, hashlib
           from datetime import datetime
 
-          # Mapeo entre el "id" de tu repos.json y el repositorio "owner/repo" de GitHub
           TRACKED_REPOS = {
               "lpz-framegen": "Lilpez/LPZ-Framegen"
           }
@@ -61,7 +62,6 @@ jobs:
                   print(f"{pid} ya esta en la ultima version ({latest_tag})")
                   continue
 
-              # Buscar el primer asset .elf o .bin en la release
               elf_asset = next(
                   (a for a in release.get("assets", []) if a["name"].endswith((".elf", ".bin"))),
                   None
@@ -73,7 +73,6 @@ jobs:
               download_url = elf_asset["browser_download_url"]
               asset_name = elf_asset["name"]
 
-              # Calcular SHA-256 automaticamente
               sha256 = hashlib.sha256()
               with urllib.request.urlopen(download_url) as dl:
                   while chunk := dl.read(8192):
@@ -100,4 +99,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add repos.json
-          git diff --staged --quiet || (git commit -m "chore: actualizar versiones de payloads" && git push)
+          git diff --staged --quiet || (git commit -m "chore: actualizar versiones de payloads" && git push origin main)

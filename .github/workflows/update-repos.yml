@@ -11,9 +11,11 @@ permissions:
 jobs:
   update-json:
     runs-on: ubuntu-latest
+    env:
+      GIT_DEFAULT_HASH: sha256
     steps:
       - name: Descargar repositorio
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
         with:
           ref: main
           fetch-depth: 0
@@ -24,7 +26,7 @@ jobs:
         run: |
           python3 - << 'EOF'
           import json, os, urllib.request, hashlib
-          from datetime import datetime
+          from datetime import datetime, timezone
 
           TRACKED_REPOS = {
               "lpz-framegen": "Lilpez/LPZ-Framegen"
@@ -58,7 +60,11 @@ jobs:
                   continue
 
               latest_tag = release.get("tag_name", "").strip()
-              if not latest_tag or item.get("version") == latest_tag:
+              if not latest_tag:
+                  print(f"No hay tag_name valido en {repo}")
+                  continue
+
+              if item.get("version") == latest_tag and item.get("checksum"):
                   print(f"{pid} ya esta en la ultima version ({latest_tag})")
                   continue
 
@@ -78,7 +84,7 @@ jobs:
                   while chunk := dl.read(8192):
                       sha256.update(chunk)
 
-              pub_date = release.get("published_at", "")[:10] or datetime.utcnow().strftime("%Y-%m-%d")
+              pub_date = release.get("published_at", "")[:10] or datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
               item["version"] = latest_tag
               item["filename"] = asset_name

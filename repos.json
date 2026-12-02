@@ -5,12 +5,13 @@
       "id": "lpz-framegen",
       "name": "LPZ Framegen",
       "filename": "lpz_framegen.elf",
-      "url": "https://github.com/Lilpez/LPZ-Framegen/releases/latest/download/lpz_framegen.elf",
+      "url": "https://github.com/Lilpez/LPZ-Framegen/releases/download/v1.3.1/lpz_framegen.elf",
       "description": "Activa Frame Generation y mejoras en juegos compatibles.",
-      "version": "v1.0",
+      "version": "v1.3.1",
       "last_update": "2026-12-02",
       "category": "Patches",
-      "author": "Lilpez"
+      "author": "Lilpez",
+      "checksum": "7d9d2e454d90d6eb76488b67c1369942edaff8e829d6737ef3fbf8db7bb74ae5"
     }
   ]
 }

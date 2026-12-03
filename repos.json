@@ -5,13 +5,13 @@
       "id": "lpz-framegen",
       "name": "LPZ Framegen",
       "filename": "lpz_framegen.elf",
-      "url": "https://github.com/Lilpez/LPZ-Framegen/releases/download/v1.3.2/lpz_framegen.elf",
+      "url": "https://github.com/Lilpez/LPZ-Framegen/releases/download/v1.3.3/lpz_framegen.elf",
       "description": "Activa Frame Generation en PPSA38500.",
-      "version": "v1.3.2",
+      "version": "v1.3.3",
       "last_update": "2026-12-03",
       "category": "Patches",
       "author": "Lilpez",
-      "checksum": "afbe18ac25ed05ead01491ab581f69aac3f25062e577a5dcce81c9fb2135e2af"
+      "checksum": "5eec7e41b02d955b07a0c2c146a424a6ba47f5770d4c8f8e2ed782cbdfada04b"
     }
   ]
 }

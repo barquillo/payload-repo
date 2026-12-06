@@ -18,7 +18,7 @@
       "name": "PS5SX2 Installer",
       "filename": "PS5SX2Installer.elf",
       "url": "https://github.com/Swordpdf/PS5SX2/releases/download/vk-285-355/PS5SX2Installer.elf",
-      "description": "Instalador del emulador de PS2 (PS5SX2) para PS5.",
+      "description": "Instalador y actualizador del emulador de PS2 (PS5SX2) para PS5.",
       "version": "vk-285-355",
       "last_update": "2026-11-29",
       "category": "Emulators",

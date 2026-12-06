@@ -1,7 +1,7 @@
 name: Actualizar repos.json automaticamente
 
 on:
-   workflow_dispatch:
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -23,7 +23,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 - << 'EOF'
-          import json, os, urllib.request, hashlib
+          import json, os, urllib.request, hashlib, zipfile, io
           from datetime import datetime, timezone
 
           TRACKED_REPOS = {
@@ -46,6 +46,60 @@ jobs:
 
           for item in data.get("payloads", []):
               pid = item.get("id")
+
+              # Caso especial: PS5SX3 (descarga ZIP desde latest.json y extrae solo PS5SX3-Installer.elf)
+              if pid == "ps5sx3-installer":
+                  manifest_url = "https://ps5sx3-updates.ps5sx2.workers.dev/latest.json"
+                  req = urllib.request.Request(manifest_url, headers={"User-Agent": "PS5-Repo-AutoUpdater"})
+                  try:
+                      with urllib.request.urlopen(req) as resp:
+                          manifest = json.loads(resp.read().decode("utf-8"))
+
+                      build_ver = str(manifest.get("build") or f"TB{manifest.get('number', 0)}.{manifest.get('hotfix', 0)}")
+                      zip_url = manifest.get("zip") or manifest.get("url") or next(
+                          (v for v in manifest.values() if isinstance(v, str) and v.endswith(".zip")), None
+                      )
+
+                      if not build_ver or not zip_url:
+                          print(f"Faltan campos build o zip en {manifest_url}")
+                          continue
+
+                      if item.get("version") == build_ver and item.get("checksum") and os.path.exists("PS5SX3-Installer.elf"):
+                          print(f"{pid} ya esta en la ultima version ({build_ver})")
+                          continue
+
+                      print(f"Descargando {zip_url} para extraer PS5SX3-Installer.elf...")
+                      zip_req = urllib.request.Request(zip_url, headers={"User-Agent": "PS5-Repo-AutoUpdater"})
+                      with urllib.request.urlopen(zip_req) as zresp:
+                          zip_bytes = zresp.read()
+
+                      with zipfile.ZipFile(io.BytesIO(zip_bytes)) as zf:
+                          elf_member = next(
+                              (m for m in zf.namelist() if m.endswith("PS5SX3-Installer.elf")),
+                              None
+                          )
+                          if not elf_member:
+                              print("No se encontro PS5SX3-Installer.elf dentro del ZIP")
+                              continue
+
+                          elf_data = zf.read(elf_member)
+
+                      with open("PS5SX3-Installer.elf", "wb") as out_elf:
+                          out_elf.write(elf_data)
+
+                      local_hash = hashlib.sha256(elf_data).hexdigest()
+
+                      item["version"] = build_ver
+                      item["filename"] = "PS5SX3-Installer.elf"
+                      item["url"] = "https://raw.githubusercontent.com/barquillo/payload-repo/main/PS5SX3-Installer.elf"
+                      item["checksum"] = local_hash
+                      item["last_update"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+                      updated = True
+                      print(f"Actualizado {pid} -> {build_ver} (extraido de {elf_member})")
+                  except Exception as e:
+                      print(f"Error procesando PS5SX3: {e}")
+                  continue
+
               if pid not in TRACKED_REPOS:
                   continue
 
@@ -103,9 +157,9 @@ jobs:
                   f.write("\n")
           EOF
 
-      - name: Guardar cambios en repos.json
+      - name: Guardar cambios en repos.json y binarios
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add repos.json
+          git add repos.json PS5SX3-Installer.elf
           git diff --staged --quiet || (git commit -m "chore: actualizar versiones de payloads" && git push origin main)

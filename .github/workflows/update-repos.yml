@@ -30,6 +30,7 @@ jobs:
 
           TRACKED_REPOS = {
               "lpz-framegen": "Lilpez/LPZ-Framegen"
+              "ps5sx2-installer": "Swordpdf/PS5SX2"
           }
 
           headers = {
@@ -68,9 +69,11 @@ jobs:
                   print(f"{pid} ya esta en la ultima version ({latest_tag})")
                   continue
 
+             target_name = item.get("filename", "")
+              assets = release.get("assets", [])
               elf_asset = next(
-                  (a for a in release.get("assets", []) if a["name"].endswith((".elf", ".bin"))),
-                  None
+                  (a for a in assets if a["name"] == target_name),
+                  next((a for a in assets if a["name"].endswith((".elf", ".bin"))), None)
               )
               if not elf_asset:
                   print(f"No hay ningun .elf/.bin en la release {latest_tag} de {repo}")

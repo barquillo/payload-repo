@@ -29,12 +29,13 @@
       "id": "ps5-mvfg",
       "name": "PS5 MVFG 120",
       "filename": "auto-mvfg120.elf",
-      "url": "https://github.com/Swordpdf/ps5-mvfg/releases/latest/download/auto-mvfg120.elf",
+      "url": "https://github.com/Swordpdf/ps5-mvfg/releases/download/v0.9/auto-mvfg120.elf",
       "description": "Activa Multi-View Frame Generation (120 FPS) en PS5.",
-      "version": "v0.0.0",
-      "last_update": "2026-12-06",
+      "version": "v0.9",
+      "last_update": "2026-12-04",
       "category": "Patches",
-      "author": "Swordpdf"
+      "author": "Swordpdf",
+      "checksum": "b951778e8807ce9f00bb077ce418446aa9c10b4f4e3f8f6ddc8b99704ecd514e"
     }
   ]
 }

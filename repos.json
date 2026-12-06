@@ -12,6 +12,17 @@
       "category": "Patches",
       "author": "Lilpez",
       "checksum": "5eec7e41b02d955b07a0c2c146a424a6ba47f5770d4c8f8e2ed782cbdfada04b"
+    },
+    {
+      "id": "ps5sx2-installer",
+      "name": "PS5SX2 Installer",
+      "filename": "PS5SX2Installer.elf",
+      "url": "https://github.com/Swordpdf/PS5SX2/releases/latest/download/PS5SX2Installer.elf",
+      "description": "Instalador del emulador de PS2 (PS5SX2) para PS5.",
+      "version": "v0.0.0",
+      "last_update": "2026-12-06",
+      "category": "Emulators",
+      "author": "Swordpdf"
     }
   ]
 }

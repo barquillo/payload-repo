@@ -28,7 +28,8 @@ jobs:
 
           TRACKED_REPOS = {
               "lpz-framegen": "Lilpez/LPZ-Framegen",
-              "ps5sx2-installer": "Swordpdf/PS5SX2"
+              "ps5sx2-installer": "Swordpdf/PS5SX2",
+              "ps5-mvfg": "Swordpdf/ps5-mvfg"
           }
 
           headers = {

@@ -36,6 +36,17 @@
       "category": "Patches",
       "author": "Swordpdf",
       "checksum": "b951778e8807ce9f00bb077ce418446aa9c10b4f4e3f8f6ddc8b99704ecd514e"
+    },
+    {
+      "id": "pkg-receiver",
+      "name": "PKG Receiver",
+      "filename": "pkg-receiver.elf",
+      "url": "https://github.com/Loopayeh/pkg-sender/releases/latest/download/pkg-receiver.elf",
+      "description": "Receptor de paquetes PKG en red para PS5.",
+      "version": "v0.0.0",
+      "last_update": "2026-12-06",
+      "category": "Networking",
+      "author": "Loopayeh"
     }
   ]
 }

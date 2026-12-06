@@ -2,7 +2,7 @@ name: Actualizar repos.json automaticamente
 
 on:
   schedule:
-    - cron: '0 */6 * * *'
+    - cron: '23 */3 * * *'
   workflow_dispatch:
 
 permissions:
@@ -69,7 +69,7 @@ jobs:
                   print(f"{pid} ya esta en la ultima version ({latest_tag})")
                   continue
 
-             target_name = item.get("filename", "")
+              target_name = item.get("filename", "")
               assets = release.get("assets", [])
               elf_asset = next(
                   (a for a in assets if a["name"] == target_name),

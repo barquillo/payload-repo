@@ -55,10 +55,11 @@
       "filename": "PS5SX3-Installer.elf",
       "url": "https://raw.githubusercontent.com/barquillo/payload-repo/main/PS5SX3-Installer.elf",
       "description": "Instalador y actualizador de PS5SX3 (RPCS3) para PS5.",
-      "version": "v0.0.0",
+      "version": "TB24.1",
       "last_update": "2026-12-06",
       "category": "Emulators",
-      "author": "Swordpdf"
+      "author": "Swordpdf",
+      "checksum": "906fe2373a513702e573e7d1a1ecdeb875b6e7f62366580f413db0a2415cda2c"
     }
   ]
 }

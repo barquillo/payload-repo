@@ -29,7 +29,7 @@ jobs:
           from datetime import datetime, timezone
 
           TRACKED_REPOS = {
-              "lpz-framegen": "Lilpez/LPZ-Framegen"
+              "lpz-framegen": "Lilpez/LPZ-Framegen",
               "ps5sx2-installer": "Swordpdf/PS5SX2"
           }
 

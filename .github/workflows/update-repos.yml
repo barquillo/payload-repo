@@ -47,7 +47,7 @@ jobs:
           for item in data.get("payloads", []):
               pid = item.get("id")
 
-              # Caso especial: PS5SX3 (descarga ZIP desde latest.json y extrae solo PS5SX3-Installer.elf)
+              # Caso especial 1: PS5SX3 (descarga ZIP desde latest.json y extrae solo PS5SX3-Installer.elf)
               if pid == "ps5sx3-installer":
                   manifest_url = "https://ps5sx3-updates.ps5sx2.workers.dev/latest.json"
                   req = urllib.request.Request(manifest_url, headers={"User-Agent": "PS5-Repo-AutoUpdater"})
@@ -100,6 +100,25 @@ jobs:
                       print(f"Error procesando PS5SX3: {e}")
                   continue
 
+              # Caso especial 2: LPZ Pack Downloader (checksum del ELF local + version ligada al hash de lossless.pack)
+              if pid == "lpz-pack-downloader":
+                  if os.path.exists("lpz-pack-downloader.elf") and os.path.exists("lossless.pack"):
+                      with open("lpz-pack-downloader.elf", "rb") as elf_f:
+                          elf_hash = hashlib.sha256(elf_f.read()).hexdigest()
+                      with open("lossless.pack", "rb") as pack_f:
+                          pack_ver = "v-" + hashlib.sha256(pack_f.read()).hexdigest()[:7]
+
+                      if item.get("checksum") != elf_hash or item.get("version") != pack_ver:
+                          item["checksum"] = elf_hash
+                          item["version"] = pack_ver
+                          item["last_update"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+                          updated = True
+                          print(f"Actualizado {pid} -> {pack_ver}")
+                  else:
+                      print("Falta lpz-pack-downloader.elf o lossless.pack en el repositorio")
+                  continue
+
+              # Payloads estándar rastreados desde GitHub Releases
               if pid not in TRACKED_REPOS:
                   continue
 

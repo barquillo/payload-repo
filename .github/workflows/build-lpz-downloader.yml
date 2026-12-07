@@ -29,11 +29,13 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y clang lld make curl unzip tar
-          SDK_URL=$(python3 -c '
+
+          SDK_URL=$(python3 - << 'EOF'
           import json, os, urllib.request
+          token = os.environ.get("GITHUB_TOKEN", "")
           req = urllib.request.Request(
               "https://api.github.com/repos/ps5-payload-dev/sdk/releases/latest",
-              headers={"Authorization": f"Bearer {os.environ[\"GITHUB_TOKEN\"]}", "User-Agent": "PS5-Builder"}
+              headers={"Authorization": f"Bearer {token}", "User-Agent": "PS5-Builder"}
           )
           data = json.loads(urllib.request.urlopen(req).read().decode())
           assets = [a["browser_download_url"] for a in data.get("assets", [])]
@@ -41,7 +43,9 @@ jobs:
           if not url:
               url = next((u for u in assets if u.endswith((".tar.gz", ".tgz", ".zip"))), "")
           print(url)
-          ')
+          EOF
+          )
+
           echo "Descargando SDK desde: $SDK_URL"
           sudo mkdir -p "$PS5_PAYLOAD_SDK"
           if [[ "$SDK_URL" == *.zip ]]; then

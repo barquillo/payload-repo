@@ -55,11 +55,11 @@
       "filename": "PS5SX3-Installer.elf",
       "url": "https://raw.githubusercontent.com/barquillo/payload-repo/main/PS5SX3-Installer.elf",
       "description": "Instalador y actualizador de PS5SX3 (RPCS3) para PS5.",
-      "version": "TB24.1",
-      "last_update": "2026-12-06",
+      "version": "TB25",
+      "last_update": "2026-12-07",
       "category": "Emulators",
       "author": "Swordpdf",
-      "checksum": "906fe2373a513702e573e7d1a1ecdeb875b6e7f62366580f413db0a2415cda2c"
+      "checksum": "5e8aca8c6f87579360651aeeaea80ecba18e2fa8580f2b8cf1db34b73e96dd98"
     },
     {
       "id": "lpz-pack-downloader",
@@ -67,10 +67,11 @@
       "filename": "lpz-pack-downloader.elf",
       "url": "https://raw.githubusercontent.com/barquillo/payload-repo/main/lpz-pack-downloader.elf",
       "description": "Crea /data/lpz/ y descarga lossless.pack desde GitHub.",
-      "version": "v1.0.0",
+      "version": "v-7047225",
       "last_update": "2026-12-07",
       "category": "Patches",
-      "author": "barquillo"
+      "author": "barquillo",
+      "checksum": "5d3811eb4c9800ba801ba7cc31129ac653d0cc2d833f0634ffa73daf47a90a08"
     }
   ]
 }

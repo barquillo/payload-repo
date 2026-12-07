@@ -60,6 +60,17 @@
       "category": "Emulators",
       "author": "Swordpdf",
       "checksum": "906fe2373a513702e573e7d1a1ecdeb875b6e7f62366580f413db0a2415cda2c"
+    },
+    {
+      "id": "lpz-pack-downloader",
+      "name": "LPZ Lossless Pack",
+      "filename": "lpz-pack-downloader.elf",
+      "url": "https://raw.githubusercontent.com/barquillo/payload-repo/main/lpz-pack-downloader.elf",
+      "description": "Crea /data/lpz/ y descarga lossless.pack desde GitHub.",
+      "version": "v1.0.0",
+      "last_update": "2026-12-07",
+      "category": "Patches",
+      "author": "barquillo"
     }
   ]
 }

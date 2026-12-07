@@ -1,0 +1,55 @@
+name: Compilar LPZ Pack Downloader
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'src/dl_lossless.c'
+      - '.github/workflows/build-lpz-downloader.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GIT_DEFAULT_HASH: sha256
+      PS5_PAYLOAD_SDK: /opt/ps5-payload-sdk
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Instalar dependencias y PS5 Payload SDK
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld make curl unzip
+          SDK_URL=$(curl -s https://api.github.com/repos/ps5-payload-dev/sdk/releases/latest \
+            | grep -o '"browser_download_url": *"[^"]*linux[^"]*\.zip"' \
+            | head -n 1 | cut -d'"' -f4)
+          curl -L "$SDK_URL" -o /tmp/sdk.zip
+          sudo mkdir -p "$PS5_PAYLOAD_SDK"
+          sudo unzip -q /tmp/sdk.zip -d "$PS5_PAYLOAD_SDK"
+          # Si el zip contiene una subcarpeta interna, mover su contenido a la raiz del SDK
+          if [ ! -d "$PS5_PAYLOAD_SDK/toolchain" ]; then
+            SUBDIR=$(find "$PS5_PAYLOAD_SDK" -mindepth 1 -maxdepth 1 -type d | head -n 1)
+            sudo mv "$SUBDIR"/* "$PS5_PAYLOAD_SDK"/
+          fi
+
+      - name: Compilar lpz-pack-downloader.elf
+        run: |
+          "$PS5_PAYLOAD_SDK/bin/prospero-clang" \
+            -O2 -Wall \
+            src/dl_lossless.c \
+            -lcurl -lssl -lcrypto -lz \
+            -o lpz-pack-downloader.elf
+
+      - name: Subir ELF compilado al repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add lpz-pack-downloader.elf
+          git diff --staged --quiet || (git commit -m "build: compilar lpz-pack-downloader.elf" && git push origin main)

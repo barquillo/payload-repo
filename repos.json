@@ -5,13 +5,13 @@
       "id": "lpz-framegen",
       "name": "LPZ Framegen",
       "filename": "lpz_framegen.elf",
-      "url": "https://github.com/Lilpez/LPZ-Framegen/releases/download/v1.3.4/lpz_framegen.elf",
+      "url": "https://github.com/Lilpez/LPZ-Framegen/releases/download/v1.3.5/lpz_framegen.elf",
       "description": "Activa Frame Generation en PPSA38500.",
-      "version": "v1.3.4",
+      "version": "v1.3.5",
       "last_update": "2026-12-07",
       "category": "Patches",
       "author": "Lilpez",
-      "checksum": "54c70f0a5ffacb02e5ee70db0d74e5b5532d6145d340924e58ab57699865c635"
+      "checksum": "ef7e82cfd308cb46c58ec71bcfb7a8aa98c257392b0a438bc64c92999ccbfcaa"
     },
     {
       "id": "ps5sx2-installer",
@@ -67,10 +67,11 @@
       "filename": "lpz-pack-downloader.elf",
       "url": "https://raw.githubusercontent.com/barquillo/payload-repo/main/lpz-pack-downloader.elf",
       "description": "Crea /data/lpz/ y descarga lossless.pack desde GitHub.",
-      "version": "v1.0.0",
+      "version": "v-7047225",
       "last_update": "2026-12-07",
       "category": "Patches",
-      "author": "barquillo"
+      "author": "barquillo",
+      "checksum": "8430af042248456cceeadac7acee4efb0c9037a2bb7beabca3e80a97c06e2395"
     }
   ]
 }

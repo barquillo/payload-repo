@@ -65,7 +65,7 @@ jobs:
           "$PS5_PAYLOAD_SDK/bin/prospero-clang" \
             -O2 -Wall \
             src/dl_lossless.c \
-            -lcurl -lssl -lcrypto -lz \
+            -lSceNet -lSceSsl -lSceHttp \
             -o lpz-pack-downloader.elf
 
       - name: Subir ELF compilado al repositorio

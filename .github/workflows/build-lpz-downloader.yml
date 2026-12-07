@@ -24,17 +24,34 @@ jobs:
           fetch-depth: 0
 
       - name: Instalar dependencias y PS5 Payload SDK
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang lld make curl unzip
-          SDK_URL=$(curl -s https://api.github.com/repos/ps5-payload-dev/sdk/releases/latest \
-            | grep -o '"browser_download_url": *"[^"]*linux[^"]*\.zip"' \
-            | head -n 1 | cut -d'"' -f4)
-          curl -L "$SDK_URL" -o /tmp/sdk.zip
+          sudo apt-get install -y clang lld make curl unzip tar
+          SDK_URL=$(python3 -c '
+          import json, os, urllib.request
+          req = urllib.request.Request(
+              "https://api.github.com/repos/ps5-payload-dev/sdk/releases/latest",
+              headers={"Authorization": f"Bearer {os.environ[\"GITHUB_TOKEN\"]}", "User-Agent": "PS5-Builder"}
+          )
+          data = json.loads(urllib.request.urlopen(req).read().decode())
+          assets = [a["browser_download_url"] for a in data.get("assets", [])]
+          url = next((u for u in assets if "linux" in u.lower() and u.endswith((".tar.gz", ".tgz", ".zip"))), None)
+          if not url:
+              url = next((u for u in assets if u.endswith((".tar.gz", ".tgz", ".zip"))), "")
+          print(url)
+          ')
+          echo "Descargando SDK desde: $SDK_URL"
           sudo mkdir -p "$PS5_PAYLOAD_SDK"
-          sudo unzip -q /tmp/sdk.zip -d "$PS5_PAYLOAD_SDK"
-          # Si el zip contiene una subcarpeta interna, mover su contenido a la raiz del SDK
-          if [ ! -d "$PS5_PAYLOAD_SDK/toolchain" ]; then
+          if [[ "$SDK_URL" == *.zip ]]; then
+            curl -fL "$SDK_URL" -o /tmp/sdk.zip
+            sudo unzip -q /tmp/sdk.zip -d "$PS5_PAYLOAD_SDK"
+          else
+            curl -fL "$SDK_URL" -o /tmp/sdk.tar.gz
+            sudo tar -xzf /tmp/sdk.tar.gz -C "$PS5_PAYLOAD_SDK"
+          fi
+          if [ ! -d "$PS5_PAYLOAD_SDK/bin" ]; then
             SUBDIR=$(find "$PS5_PAYLOAD_SDK" -mindepth 1 -maxdepth 1 -type d | head -n 1)
             sudo mv "$SUBDIR"/* "$PS5_PAYLOAD_SDK"/
           fi

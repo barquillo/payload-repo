@@ -5,13 +5,13 @@
       "id": "lpz-framegen",
       "name": "LPZ Framegen",
       "filename": "lpz_framegen.elf",
-      "url": "https://github.com/Lilpez/LPZ-Framegen/releases/download/v1.3.5/lpz_framegen.elf",
+      "url": "https://github.com/Lilpez/LPZ-Framegen/releases/download/v1.3.6/lpz_framegen.elf",
       "description": "Activa Frame Generation en PPSA38500.",
-      "version": "v1.3.5",
-      "last_update": "2026-12-07",
+      "version": "v1.3.6",
+      "last_update": "2026-12-08",
       "category": "Patches",
       "author": "Lilpez",
-      "checksum": "ef7e82cfd308cb46c58ec71bcfb7a8aa98c257392b0a438bc64c92999ccbfcaa"
+      "checksum": "87f1f738122a23fc37b543da516c816c67ddd1788959be7d8dcc67bf00b6e0fa"
     },
     {
       "id": "ps5sx2-installer",
@@ -55,11 +55,11 @@
       "filename": "PS5SX3-Installer.elf",
       "url": "https://raw.githubusercontent.com/barquillo/payload-repo/main/PS5SX3-Installer.elf",
       "description": "Instalador y actualizador de PS5SX3 (RPCS3) para PS5.",
-      "version": "TB25",
-      "last_update": "2026-12-07",
+      "version": "TB24.1",
+      "last_update": "2026-12-08",
       "category": "Emulators",
       "author": "Swordpdf",
-      "checksum": "5e8aca8c6f87579360651aeeaea80ecba18e2fa8580f2b8cf1db34b73e96dd98"
+      "checksum": "906fe2373a513702e573e7d1a1ecdeb875b6e7f62366580f413db0a2415cda2c"
     },
     {
       "id": "lpz-pack-downloader",

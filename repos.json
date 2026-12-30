@@ -41,13 +41,13 @@
       "id": "pkg-receiver",
       "name": "PKG Receiver",
       "filename": "pkg-receiver.elf",
-      "url": "https://github.com/Loopayeh/pkg-sender/releases/download/v1.2.9/pkg-receiver.elf",
+      "url": "https://raw.githubusercontent.com/barquillo/payload-repo/main/pkg-receiver.elf",
       "description": "Receptor de paquetes PKG en red para PS5.",
-      "version": "v1.2.9",
-      "last_update": "2026-10-04",
+      "version": "v1.3.5",
+      "last_update": "2026-12-28",
       "category": "Networking",
       "author": "Loopayeh",
-      "checksum": "6946d52c6c04a3f43d3141a505394ba8e0c6923f17fe471054e11567c9a526c7"
+      "checksum": "6629bfebdb45c59a63224589601ea538af3bbc25811e6403b728ef672834eaed"
     },
     {
       "id": "ps5sx3-installer",

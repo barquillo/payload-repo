@@ -29,8 +29,7 @@ jobs:
           TRACKED_REPOS = {
               "lpz-framegen": "Lilpez/LPZ-Framegen",
               "ps5sx2-installer": "Swordpdf/PS5SX2",
-              "ps5-mvfg": "Swordpdf/ps5-mvfg",
-              "pkg-receiver": "Loopayeh/pkg-sender"
+              "ps5-mvfg": "Swordpdf/ps5-mvfg"
           }
 
           headers = {
@@ -118,6 +117,66 @@ jobs:
                       print("Falta lpz-pack-downloader.elf o lossless.pack en el repositorio")
                   continue
 
+              # Caso especial 3: pkg-receiver (extrae el .elf desde el ZIP portable de Loopayeh/pkg-sender)
+              if pid == "pkg-receiver":
+                  api_url = "https://api.github.com/repos/Loopayeh/pkg-sender/releases/latest"
+                  req = urllib.request.Request(api_url, headers=headers)
+                  try:
+                      with urllib.request.urlopen(req) as resp:
+                          release = json.loads(resp.read().decode("utf-8"))
+
+                      latest_tag = release.get("tag_name", "").strip()
+                      if not latest_tag:
+                          print("No hay tag_name valido en Loopayeh/pkg-sender")
+                          continue
+
+                      if item.get("version") == latest_tag and item.get("checksum") and os.path.exists("pkg-receiver.elf"):
+                          print(f"{pid} ya esta en la ultima version ({latest_tag})")
+                          continue
+
+                      assets = release.get("assets", [])
+                      zip_asset = next(
+                          (a for a in assets if "portable" in a["name"].lower() and a["name"].lower().endswith(".zip")),
+                          None
+                      )
+                      if not zip_asset:
+                          print(f"No se encontro ZIP portable en la release {latest_tag}")
+                          continue
+
+                      print(f"Descargando {zip_asset['name']} para extraer el ELF...")
+                      zip_req = urllib.request.Request(zip_asset["browser_download_url"], headers={"User-Agent": "PS5-Repo-AutoUpdater"})
+                      with urllib.request.urlopen(zip_req) as zresp:
+                          zip_bytes = zresp.read()
+
+                      with zipfile.ZipFile(io.BytesIO(zip_bytes)) as zf:
+                          elf_members = [m for m in zf.namelist() if m.lower().endswith(".elf")]
+                          elf_member = next(
+                              (m for m in elf_members if "receiver" in m.lower()),
+                              elf_members[0] if elf_members else None
+                          )
+                          if not elf_member:
+                              print("No se encontro ningun .elf dentro del ZIP portable")
+                              continue
+
+                          elf_data = zf.read(elf_member)
+
+                      with open("pkg-receiver.elf", "wb") as out_elf:
+                          out_elf.write(elf_data)
+
+                      local_hash = hashlib.sha256(elf_data).hexdigest()
+                      pub_date = release.get("published_at", "")[:10] or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+                      item["version"] = latest_tag
+                      item["filename"] = "pkg-receiver.elf"
+                      item["url"] = "https://raw.githubusercontent.com/barquillo/payload-repo/main/pkg-receiver.elf"
+                      item["checksum"] = local_hash
+                      item["last_update"] = pub_date
+                      updated = True
+                      print(f"Actualizado {pid} -> {latest_tag} (extraido de {elf_member})")
+                  except Exception as e:
+                      print(f"Error procesando pkg-receiver: {e}")
+                  continue
+
               # Payloads estándar rastreados desde GitHub Releases
               if pid not in TRACKED_REPOS:
                   continue
@@ -180,5 +239,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add repos.json PS5SX3-Installer.elf
+          git add repos.json PS5SX3-Installer.elf pkg-receiver.elf
           git diff --staged --quiet || (git commit -m "chore: actualizar versiones de payloads" && git push origin main)

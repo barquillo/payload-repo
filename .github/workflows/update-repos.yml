@@ -203,13 +203,23 @@ jobs:
 
               target_name = item.get("filename", "")
               assets = release.get("assets", [])
-              elf_asset = next(
-                  (a for a in assets if a["name"] == target_name),
-                  next((a for a in assets if a["name"].endswith((".elf", ".bin"))), None)
-              )
-              if not elf_asset:
-                  print(f"No hay ningun .elf/.bin en la release {latest_tag} de {repo}")
-                  continue
+
+              if pid == "ps5-mvfg":
+                  elf_asset = next(
+                      (a for a in assets if a["name"].lower().endswith((".elf", ".bin")) and "lsf4" in a["name"].lower()),
+                      None
+                  )
+                  if not elf_asset:
+                      print(f"No hay ningun .elf/.bin con 'lsf4' en la release {latest_tag} de {repo}")
+                      continue
+              else:
+                  elf_asset = next(
+                      (a for a in assets if a["name"] == target_name),
+                      next((a for a in assets if a["name"].endswith((".elf", ".bin"))), None)
+                  )
+                  if not elf_asset:
+                      print(f"No hay ningun .elf/.bin en la release {latest_tag} de {repo}")
+                      continue
 
               download_url = elf_asset["browser_download_url"]
               asset_name = elf_asset["name"]
